@@ -5,70 +5,62 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Human Firewall Initiative | Cyber Scam Simulator</title>
   <style>
-    :root {
-      --card: #111827; --card-light: #1e293b; --primary: #38bdf8;
-      --accent: #22c55e; --danger: #ef4444; --warning: #f59e0b;
-      --text: #f8fafc; --muted: #94a3b8; --border: #334155;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: #090d16; color: var(--text); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 16px; }
-    .phone { width: 100%; max-width: 430px; background: var(--card); border: 2px solid var(--border); border-radius: 26px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.8); }
-    .top-bar { background: #090d16; padding: 10px 18px; display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--border); }
-    .header { background: #1e293b; padding: 16px; text-align: center; border-bottom: 1px solid var(--border); }
-    .badge { display: inline-block; background: rgba(56,189,248,0.15); color: var(--primary); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 99px; margin-bottom: 6px; }
-    .header h1 { font-size: 18px; color: #fff; }
-    .header p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body { background: #090d16; color: #f8fafc; min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 16px; }
+    .phone { width: 100%; max-width: 430px; background: #111827; border: 2px solid #334155; border-radius: 26px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.8); }
+    .top { background: #090d16; padding: 10px 18px; display: flex; justify-content: space-between; font-size: 12px; color: #94a3b8; border-bottom: 1px solid #334155; }
+    .head { background: #1e293b; padding: 16px; text-align: center; border-bottom: 1px solid #334155; }
+    .badge { display: inline-block; background: rgba(56,189,248,0.15); color: #38bdf8; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 99px; margin-bottom: 6px; }
+    .head h1 { font-size: 18px; color: #fff; }
+    .head p { font-size: 12px; color: #94a3b8; margin-top: 2px; }
     .box { padding: 18px; }
-    .hidden { display: none !important; }
-    .card { background: var(--card-light); border: 1px solid var(--border); border-radius: 14px; padding: 15px; margin-bottom: 14px; }
-    .card h2 { font-size: 15.5px; color: var(--primary); margin-bottom: 8px; }
+    .hide { display: none !important; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 15px; margin-bottom: 14px; }
+    .card h2 { font-size: 15.5px; color: #38bdf8; margin-bottom: 8px; }
     .card p { font-size: 13.5px; line-height: 1.5; color: #cbd5e1; margin-bottom: 10px; }
     .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-    .tag { background: #0f172a; border: 1px solid var(--border); font-size: 11.5px; padding: 4px 9px; border-radius: 8px; }
-    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
-    input, textarea, select { width: 100%; background: #0f172a; border: 1px solid var(--border); color: #fff; padding: 10px; border-radius: 10px; font-size: 13.5px; margin-bottom: 12px; }
+    .tag { background: #0f172a; border: 1px solid #334155; font-size: 11.5px; padding: 4px 9px; border-radius: 8px; }
+    label { display: block; font-size: 12px; color: #94a3b8; margin-bottom: 6px; }
+    input, textarea, select { width: 100%; background: #0f172a; border: 1px solid #334155; color: #fff; padding: 10px; border-radius: 10px; font-size: 13.5px; margin-bottom: 12px; }
     .btn { width: 100%; padding: 12px; border: none; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; }
-    .btn-blue { background: var(--primary); color: #090d16; }
-    .btn-green { background: var(--accent); color: #052e16; }
-    .btn-dark { background: transparent; border: 1px solid var(--border); color: var(--text); margin-top: 10px; }
-    .row { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 10px; }
-    .app { background: #0f172a; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin-bottom: 12px; }
-    .app-bar { padding: 9px 14px; font-size: 12.5px; font-weight: 700; display: flex; justify-content: space-between; }
+    .blue { background: #38bdf8; color: #090d16; }
+    .green { background: #22c55e; color: #052e16; }
+    .dark { background: transparent; border: 1px solid #334155; color: #f8fafc; margin-top: 10px; }
+    .row { display: flex; justify-content: space-between; font-size: 12px; color: #94a3b8; margin-bottom: 10px; }
+    .app { background: #0f172a; border: 1px solid #334155; border-radius: 14px; overflow: hidden; margin-bottom: 12px; }
+    .abar { padding: 9px 14px; font-size: 12.5px; font-weight: 700; display: flex; justify-content: space-between; }
     .wa { background: #065f46; } .vid { background: #1e3a8a; } .call { background: #7f1d1d; }
-    .app-body { padding: 14px; font-size: 13.5px; line-height: 1.5; }
-    .bubble { background: #1e293b; padding: 11px; border-radius: 10px; border-left: 3px solid var(--warning); margin-bottom: 8px; }
-    .warn-box { background: #090d16; border: 1px dashed var(--danger); padding: 9px; border-radius: 8px; font-size: 12px; color: #fca5a5; }
-    .opt { width: 100%; text-align: left; background: var(--card-light); border: 1px solid var(--border); color: #fff; padding: 11px 13px; border-radius: 11px; font-size: 13.5px; margin-bottom: 8px; cursor: pointer; }
-    .opt:hover { border-color: var(--primary); }
-    .fb { border-radius: 12px; padding: 12px; margin: 10px 0; font-size: 13px; line-height: 1.45; }
-    .safe { background: rgba(34,197,94,0.15); border: 1px solid var(--accent); color: #dcfce7; }
-    .bad { background: rgba(239,68,68,0.15); border: 1px solid var(--danger); color: #fee2e2; }
-    .fb ul { margin-top: 6px; padding-left: 18px; color: #fde68a; }
-    .cert { background: #0f172a; border: 2px solid var(--primary); border-radius: 16px; padding: 16px; text-align: center; margin-bottom: 12px; }
-    .cert h3 { color: var(--primary); font-size: 13px; letter-spacing: 1px; }
+    .abody { padding: 14px; font-size: 13.5px; line-height: 1.5; }
+    .bub { background: #1e293b; padding: 11px; border-radius: 10px; border-left: 3px solid #f59e0b; margin-bottom: 8px; }
+    .warn { background: #090d16; border: 1px dashed #ef4444; padding: 9px; border-radius: 8px; font-size: 12px; color: #fca5a5; }
+    .opt { width: 100%; text-align: left; background: #1e293b; border: 1px solid #334155; color: #fff; padding: 11px 13px; border-radius: 11px; font-size: 13.5px; margin-bottom: 8px; cursor: pointer; }
+    .opt:hover { border-color: #38bdf8; }
+    .fb { border-radius: 12px; padding: 12px; margin: 10px 0; font-size: 13px; line-height: 1.5; white-space: pre-line; }
+    .ok { background: rgba(34,197,94,0.15); border: 1px solid #22c55e; color: #dcfce7; }
+    .no { background: rgba(239,68,68,0.15); border: 1px solid #ef4444; color: #fee2e2; }
+    .cert { background: #0f172a; border: 2px solid #38bdf8; border-radius: 16px; padding: 16px; text-align: center; margin-bottom: 12px; }
+    .cert h3 { color: #38bdf8; font-size: 13px; letter-spacing: 1px; }
     .cname { font-size: 20px; font-weight: 800; margin: 6px 0; }
-    .pill { display: inline-block; background: rgba(34,197,94,0.2); color: #4ade80; border: 1px solid var(--accent); padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; margin-bottom: 8px; }
-    .rules { text-align: left; background: #1e293b; padding: 10px; border-radius: 10px; font-size: 12px; margin-top: 8px; }
-    .rules li { margin-left: 16px; margin-bottom: 4px; }
-    .tip { background: #0f172a; border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-top: 8px; font-size: 12.5px; }
-    .tip b { color: var(--primary); font-size: 11px; display: block; margin-bottom: 2px; }
-    .alert { background: rgba(245,158,11,0.15); border: 1px solid var(--warning); color: #fef3c7; padding: 10px; border-radius: 10px; font-size: 12px; text-align: center; margin-top: 12px; }
-    .foot { text-align: center; padding: 10px; font-size: 11px; color: var(--muted); border-top: 1px solid var(--border); background: #090d16; }
+    .pill { display: inline-block; background: rgba(34,197,94,0.2); color: #4ade80; border: 1px solid #22c55e; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+    .rules { text-align: left; background: #1e293b; padding: 10px; border-radius: 10px; font-size: 12px; margin-top: 8px; line-height: 1.5; }
+    .tip { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 10px; margin-top: 8px; font-size: 12.5px; white-space: pre-line; }
+    .alert { background: rgba(245,158,11,0.15); border: 1px solid #f59e0b; color: #fef3c7; padding: 10px; border-radius: 10px; font-size: 12px; text-align: center; margin-top: 12px; }
+    .foot { text-align: center; padding: 10px; font-size: 11px; color: #94a3b8; border-top: 1px solid #334155; background: #090d16; }
   </style>
 </head>
 <body>
 <div class="phone">
-  <div class="top-bar"><span>🛡️ Human Firewall OS</span><span>🚨 Helpline: 1930</span></div>
-  <div class="header">
+  <div class="top"><span>🛡️ Human Firewall OS</span><span>🚨 Helpline: 1930</span></div>
+  <div class="head">
     <div class="badge">THE HUMAN FIREWALL INITIATIVE</div>
-    <h1>Cyber Scam &amp; Digital Safety Simulator</h1>
+    <h1>Cyber Scam &amp; Safety Simulator</h1>
     <p>By K. Neha Rani • Cyber Forensics &amp; Behavioural Security</p>
   </div>
 
   <div id="s1" class="box">
     <div class="card">
       <h2>Can you spot today's latest cyber scams?</h2>
-      <p>Scammers hack human <strong>fear</strong> and <strong>urgency</strong> more than technology. Test 3 real-world fraud scenarios and earn your Cyber Resilience Certificate.</p>
+      <p>Scammers hack human fear and urgency more than technology. Test 3 real-world fraud scenarios and earn your Cyber Resilience Certificate.</p>
       <div class="tags">
         <span class="tag">📲 Fake Govt APK</span>
         <span class="tag">📹 Digital Arrest Call</span>
@@ -77,37 +69,35 @@
     </div>
     <label for="uname">Enter Your Name (for Certificate):</label>
     <input type="text" id="uname" placeholder="e.g., Aarav Sharma" />
-    <button type="button" class="btn btn-blue" id="startBtn">Start Simulation →</button>
-    <div class="alert">🚨 Victim of cyber fraud? Dial <strong>1930</strong> immediately or report at <strong>cybercrime.gov.in</strong>.</div>
+    <button type="button" class="btn blue" id="startBtn">Start Simulation →</button>
+    <div class="alert">🚨 Victim of cyber fraud? Dial 1930 immediately or report at cybercrime.gov.in.</div>
   </div>
 
-  <div id="s2" class="box hidden">
+  <div id="s2" class="box hide">
     <div class="row"><span id="step">Scenario 1 of 3</span><span id="sc">Score: 0/3</span></div>
     <div class="app">
-      <div id="abar" class="app-bar wa"><span id="atitle">WhatsApp • Alert</span><span>⚠️ Live</span></div>
-      <div class="app-body"><div id="amsg" class="bubble"></div><div id="aatt"></div></div>
+      <div id="abar" class="abar wa"><span id="atitle">WhatsApp • Alert</span><span>⚠️ Live</span></div>
+      <div class="abody"><div id="amsg" class="bub"></div><div id="aatt" class="warn"></div></div>
     </div>
     <div id="opts"></div>
-    <div id="fb" class="hidden"></div>
-    <button type="button" id="nbtn" class="btn btn-blue hidden">Next Scenario →</button>
+    <div id="fb" class="hide"></div>
+    <button type="button" id="nbtn" class="btn blue hide">Next Scenario →</button>
   </div>
 
-  <div id="s3" class="box hidden">
+  <div id="s3" class="box hide">
     <div class="cert">
       <h3>🛡️ Cyber Resilience Certificate</h3>
       <div class="cname" id="cname">Cyber Defender</div>
       <div class="pill" id="cpill">Score: 3/3 • Human Firewall Certified</div>
-      <p style="font-size:12px;color:#cbd5e1;">Successfully completed the Cyber Threat Simulation under <strong>The Human Firewall Initiative</strong>.</p>
+      <p style="font-size:12px;color:#cbd5e1;">Successfully completed the Cyber Threat Simulation under The Human Firewall Initiative.</p>
       <div class="rules">
-        <strong>Golden Safety Rules:</strong>
-        <ul>
-          <li>Never install <strong>.apk</strong> files sent via WhatsApp or SMS.</li>
-          <li>There is no <strong>Digital Arrest</strong> under Indian law—verify notices on CBI's ABHAY portal.</li>
-          <li>Use a <strong>Family Safe Word</strong> to verify emergency calls against AI voice cloning.</li>
-        </ul>
+        Golden Safety Rules:<br/>
+        • Never install .apk files sent via WhatsApp or SMS.<br/>
+        • There is no Digital Arrest under Indian law—verify notices on CBI ABHAY portal.<br/>
+        • Use a Family Safe Word to verify emergency calls against AI voice cloning.
       </div>
     </div>
-    <button type="button" id="copyBtn" class="btn btn-green">📋 Copy Share Message (WhatsApp / LinkedIn)</button>
+    <button type="button" id="copyBtn" class="btn green">📋 Copy Share Message (WhatsApp / LinkedIn)</button>
     <p id="cstat" style="font-size:12px;color:#4ade80;text-align:center;margin-top:6px;"></p>
 
     <div class="card" style="margin-top:12px;">
@@ -119,23 +109,35 @@
         <option value="⭐⭐⭐">⭐⭐⭐ Good</option>
       </select>
       <textarea id="ftxt" rows="2" placeholder="Write your feedback or safety tip..."></textarea>
-      <button type="button" id="tipBtn" class="btn btn-blue">Submit Feedback &amp; Tip</button>
-      <div id="clist" style="margin-top:8px;">
-        <div class="tip"><b>⭐⭐⭐⭐⭐ • Priya M. (Student)</b>"My father received a fake RTO challan APK yesterday—this simulator helped us spot it immediately!"</div>
-        <div class="tip"><b>⭐⭐⭐⭐⭐ • Rahul K. (Bank Staff)</b>"The digital arrest video call scenario feels so real. Every family group should try this."</div>
+      <button type="button" id="tipBtn" class="btn blue">Submit Feedback &amp; Tip</button>
+      <div id="clist">
+        <div class="tip">⭐⭐⭐⭐⭐ • Priya M. (Student)
+"My father received a fake RTO challan APK yesterday—this simulator helped us spot it immediately!"</div>
+        <div class="tip">⭐⭐⭐⭐⭐ • Rahul K. (Bank Staff)
+"The digital arrest video call scenario feels so real. Every family group should try this."</div>
       </div>
     </div>
-    <button type="button" id="rstBtn" class="btn btn-dark">🔄 Restart Simulator</button>
+    <button type="button" id="rstBtn" class="btn dark">🔄 Restart Simulator</button>
   </div>
 
   <div class="foot">The Human Firewall Initiative • Digital Resilience &amp; Inclusive Cyber Safety<br/>Workshops &amp; Collaborations: K. Neha Rani</div>
 </div>
 
 <script>
-document.addEventListener("DOMContentLoaded", function() {
-  var data = [
-    {
-      bar: "wa", title: "WhatsApp • PM-Kisan / RTO E-Challan",
-      msg: "🚨 <strong>URGENT NOTICE:</strong> Your vehicle has a pending ₹2,500 e-Challan. Verify before 8:00 PM today or your driving license will be suspended. Install the official app below to check status.",
-      att: '<div class="warn-box">📦 <strong>RTO_eChallan_Verify.apk</strong> (4.2 MB) • Tap to Install</div>',
-      opts: [
+var data = [
+  {
+    bar: "wa",
+    title: "WhatsApp • PM-Kisan / RTO E-Challan",
+    msg: "URGENT NOTICE: Your vehicle has a pending ₹2,500 e-Challan. Verify before 8:00 PM today or your driving license will be suspended. Install the official app below to check status.",
+    att: "📦 RTO_eChallan_Verify.apk (4.2 MB) • Tap to Install",
+    opts: [
+      { t: "Download and install the .apk file immediately to check the challan", ok: false, f: "⚠️ Trap Alert! This is a malicious Android APK. Installing it gives hackers access to your SMS and banking OTPs.\n\nRed Flags:\n• Unverified .apk file on WhatsApp\n• Artificial urgency & fear of license suspension\n• Bypassing official .gov.in websites" },
+      { t: "Delete the file and verify directly on the official parivahan.gov.in portal", ok: true, f: "✅ Smart Move! Government agencies never send .apk files over WhatsApp. Always verify on official .gov.in portals.\n\nDefense Used:\n• Zero-trust verification\n• Official .gov.in source check" }
+    ]
+  },
+  {
+    bar: "vid",
+    title: "Video Call • CBI / Data Protection Officer",
+    msg: "VIDEO CALL: A person in police uniform says—'Drugs were found in a parcel linked to your Aadhaar. You are under Digital Arrest. Do not disconnect or tell anyone, and transfer ₹45,000 for RBI verification.'",
+    att: "🛑 Warning: Stay on camera & do not inform family",
+    opts: [
