@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Human Firewall Initiative | Cyber Scam Simulator</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --card-light: #1e293b;
+      --primary: #38bdf8;
+      --accent: #22c55e;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+    body { background: linear-gradient(135deg, #090d16 0%, #111827 100%); color: var(--text); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 16px; }
+    .phone-frame { width: 100%; max-width: 440px; background: var(--card); border: 2px solid var(--border); border-radius: 28px; overflow: hidden; box-shadow: 0 25px 60px rgba(0,0,0,0.7); display: flex; flex-direction: column; }
+    .status-bar { background: #090d16; padding: 10px 20px; display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--border); }
+    .brand-header { background: linear-gradient(90deg, #0f172a, #1e293b); padding: 16px 20px; border-bottom: 1px solid var(--border); text-align: center; }
+    .brand-badge { display: inline-block; background: rgba(56,189,248,0.15); color: var(--primary); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-bottom: 6px; border: 1px solid rgba(56,189,248,0.3); }
+    .brand-header h1 { font-size: 18px; font-weight: 700; color: #fff; }
+    .brand-header p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .content { padding: 20px; flex: 1; }
+    .hidden { display: none !important; }
+    .hero-box { background: var(--card-light); border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin-bottom: 16px; }
+    .hero-box h2 { font-size: 16px; margin-bottom: 8px; color: var(--primary); }
+    .hero-box p { font-size: 13.5px; line-height: 1.5; color: #cbd5e1; margin-bottom: 12px; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { background: #0f172a; border: 1px solid var(--border); color: #e2e8f0; font-size: 11.5px; padding: 4px 10px; border-radius: 8px; }
+    .input-group { margin-bottom: 12px; }
+    .input-group label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .input-group input, .input-group textarea, .input-group select { width: 100%; background: #0f172a; border: 1px solid var(--border); color: #fff; padding: 10px 12px; border-radius: 10px; font-size: 13.5px; outline: none; }
+    .btn { width: 100%; padding: 12px 16px; border: none; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; transition: 0.2s; }
+    .btn-primary { background: var(--primary); color: #090d16; }
+    .btn-success { background: var(--accent); color: #052e16; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); margin-top: 10px; }
+    .progress-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+    .sim-app { background: #0f172a; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-bottom: 14px; }
+    .sim-app-bar { padding: 10px 14px; font-size: 12.5px; font-weight: 700; display: flex; justify-content: space-between; }
+    .wa-bar { background: #065f46; color: #ecfdf5; }
+    .call-bar { background: #7f1d1d; color: #fef2f2; }
+    .video-bar { background: #1e3a8a; color: #eff6ff; }
+    .sim-body { padding: 14px; font-size: 13.5px; line-height: 1.5; }
+    .msg-bubble { background: #1e293b; padding: 12px; border-radius: 12px; border-left: 3px solid var(--warning); margin-bottom: 10px; }
+    .apk-box { background: #090d16; border: 1px dashed var(--danger); padding: 10px; border-radius: 10px; font-size: 12.5px; color: #fca5a5; }
+    .option-btn { width: 100%; text-align: left; background: var(--card-light); border: 1px solid var(--border); color: var(--text); padding: 12px 14px; border-radius: 12px; font-size: 13.5px; margin-bottom: 8px; cursor: pointer; }
+    .option-btn:hover { border-color: var(--primary); background: #263349; }
+    .feedback-box { border-radius: 14px; padding: 14px; margin: 12px 0; font-size: 13px; line-height: 1.5; }
+    .fb-safe { background: rgba(34,197,94,0.12); border: 1px solid var(--accent); color: #dcfce7; }
+    .fb-danger { background: rgba(239,68,68,0.12); border: 1px solid var(--danger); color: #fee2e2; }
+    .red-flag-list { margin-top: 8px; padding-left: 18px; color: #fde68a; }
+    .cert-card { background: linear-gradient(145deg, #0f172a, #1e293b); border: 2px solid var(--primary); border-radius: 18px; padding: 18px; text-align: center; margin-bottom: 14px; }
+    .cert-card h3 { color: var(--primary); font-size: 14px; text-transform: uppercase; letter-spacing: 1px; }
+    .cert-name { font-size: 20px; font-weight: 800; margin: 8px 0; color: #fff; }
+    .score-pill { display: inline-block; background: rgba(34,197,94,0.2); color: #4ade80; border: 1px solid var(--accent); padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-bottom: 10px; }
+    .rules-mini { text-align: left; background: #090d16; padding: 10px 12px; border-radius: 10px; font-size: 12px; color: #cbd5e1; margin-top: 10px; }
+    .rules-mini li { margin-left: 16px; margin-bottom: 4px; }
+    .copy-status { font-size: 12px; color: #4ade80; text-align: center; margin-top: 8px; min-height: 16px; }
+    .community-box { background: var(--card-light); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-top: 14px; }
+    .community-box h4 { font-size: 14px; color: var(--primary); margin-bottom: 6px; }
+    .tip-item { background: #0f172a; border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-top: 8px; font-size: 12.5px; line-height: 1.4; }
+    .tip-meta { font-size: 11px; color: var(--primary); font-weight: 600; margin-bottom: 3px; }
+    .helpline-banner { background: rgba(245,158,11,0.15); border: 1px solid var(--warning); color: #fef3c7; padding: 10px 12px; border-radius: 12px; font-size: 12px; text-align: center; margin-top: 14px; }
+    .footer-brand { text-align: center; padding: 12px; font-size: 11px; color: var(--muted); border-top: 1px solid var(--border); background: #090d16; }
+  </style>
+</head>
+<body>
+<div class="phone-frame">
+  <div class="status-bar">
+    <span>🛡️ Human Firewall OS</span>
+    <span>🚨 Helpline: 1930</span>
+  </div>
+  <div class="brand-header">
+    <div class="brand-badge">THE HUMAN FIREWALL INITIATIVE</div>
+    <h1>Cyber Scam &amp; Digital Safety Simulator</h1>
+    <p>By K. Neha Rani • Cyber Forensics &amp; Behavioural Security</p>
+  </div>
+
+  <div id="screen-intro" class="content">
+    <div class="hero-box">
+      <h2>Kya aap aaj ke latest cyber scams pehchan sakte hain?</h2>
+      <p>Scammers ab technology se zyada aapke <strong>dar (fear)</strong> aur <strong>jaldbazi (urgency)</strong> ko hack karte hain. 3 real-life scenarios test karein aur apna Safety Certificate payein.</p>
+      <div class="tag-list">
+        <span class="tag">📲 Fake Govt APK</span>
+        <span class="tag">📹 Digital Arrest Call</span>
+        <span class="tag">🎙️ AI Voice Cloning</span>
+      </div>
+    </div>
+    <div class="input-group">
+      <label for="userName">Apna Naam Likhein (Certificate ke liye):</label>
+      <input type="text" id="userName" placeholder="e.g., Aarav Sharma" />
+    </div>
+    <button class="btn btn-primary" onclick="startSimulator()">Simulator Shuru Karein →</button>
+    <div class="helpline-banner">🚨 Cyber Fraud hone par turant <strong>1930</strong> dial karein ya <strong>cybercrime.gov.in</strong> par report karein.</div>
+  </div>
+
+  <div id="screen-quiz" class="content hidden">
+    <div class="progress-row">
+      <span id="step-label">Scenario 1 of 3</span>
+      <span id="score-label">Score: 0/3</span>
+    </div>
+    <div class="sim-app">
+      <div id="sim-bar" class="sim-app-bar wa-bar">
+        <span id="sim-app-title">WhatsApp • Alert</span>
+        <span>⚠️ Live</span>
+      </div>
+      <div class="sim-body">
+        <div id="sim-message" class="msg-bubble"></div>
+        <div id="sim-attachment"></div>
+      </div>
+    </div>
+    <div id="options-container"></div>
+    <div id="feedback-container" class="hidden"></div>
+    <button id="next-btn" class="btn btn-primary hidden" onclick="nextScenario()">Agla Scenario →</button>
+  </div>
+
+  <div id="screen-result" class="content hidden">
+    <div class="cert-card">
+      <h3>🛡️ Cyber Resilience Certificate</h3>
+      <div class="cert-name" id="cert-user-name">Cyber Defender</div>
+      <div class="score-pill" id="cert-score-text">Score: 3/3 • Human Firewall Certified</div>
+      <p style="font-size:12px;color:#cbd5e1;">Successfully completed the Cyber Threat Simulation under <strong>The Human Firewall Initiative</strong>.</p>
+      <div class="rules-mini">
+        <strong>Golden Safety Rules:</strong>
+        <ul>
+          <li>WhatsApp/SMS se kabhi bhi <strong>.apk</strong> file install na karein.</li>
+          <li>Indian law mein koi <strong>Digital Arrest</strong> nahi hota—CBI ABHAY portal par verify karein.</li>
+          <li>AI Voice Cloning se bachne ke liye parivaar ka <strong>Secret Safe Word</strong> rakhein.</li>
+        </ul>
+      </div>
+    </div>
+    <button class="btn btn-success" onclick="copyShareText()">📋 Share Message Copy Karein (WhatsApp/LinkedIn)</button>
+    <div id="copy-status" class="copy-status"></div>
+
+    <div class="community-box">
+      <h4>💬 User Feedback &amp; Community Safety Alerts</h4>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">Apna experience ya koi naya scam alert share karein taaki dusre logon ki madad ho sake:</p>
+      <div class="input-group">
