@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Human Firewall Simulator</title>
+  <title>The Human Firewall Initiative | Cyber Scam Simulator</title>
   <style>
     :root {
       --card: #111827; --card-light: #1e293b; --primary: #38bdf8;
       --accent: #22c55e; --danger: #ef4444; --warning: #f59e0b;
       --text: #f8fafc; --muted: #94a3b8; --border: #334155;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: #090d16; color: var(--text); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 16px; }
     .phone { width: 100%; max-width: 430px; background: var(--card); border: 2px solid var(--border); border-radius: 26px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.8); }
     .top-bar { background: #090d16; padding: 10px 18px; display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--border); }
@@ -56,3 +56,86 @@
     .foot { text-align: center; padding: 10px; font-size: 11px; color: var(--muted); border-top: 1px solid var(--border); background: #090d16; }
   </style>
 </head>
+<body>
+<div class="phone">
+  <div class="top-bar"><span>🛡️ Human Firewall OS</span><span>🚨 Helpline: 1930</span></div>
+  <div class="header">
+    <div class="badge">THE HUMAN FIREWALL INITIATIVE</div>
+    <h1>Cyber Scam &amp; Digital Safety Simulator</h1>
+    <p>By K. Neha Rani • Cyber Forensics &amp; Behavioural Security</p>
+  </div>
+
+  <div id="s1" class="box">
+    <div class="card">
+      <h2>Can you spot today's latest cyber scams?</h2>
+      <p>Scammers hack human <strong>fear</strong> and <strong>urgency</strong> more than technology. Test 3 real-world fraud scenarios and earn your Cyber Resilience Certificate.</p>
+      <div class="tags">
+        <span class="tag">📲 Fake Govt APK</span>
+        <span class="tag">📹 Digital Arrest Call</span>
+        <span class="tag">🎙️ AI Voice Cloning</span>
+      </div>
+    </div>
+    <label for="uname">Enter Your Name (for Certificate):</label>
+    <input type="text" id="uname" placeholder="e.g., Aarav Sharma" />
+    <button type="button" class="btn btn-blue" id="startBtn">Start Simulation →</button>
+    <div class="alert">🚨 Victim of cyber fraud? Dial <strong>1930</strong> immediately or report at <strong>cybercrime.gov.in</strong>.</div>
+  </div>
+
+  <div id="s2" class="box hidden">
+    <div class="row"><span id="step">Scenario 1 of 3</span><span id="sc">Score: 0/3</span></div>
+    <div class="app">
+      <div id="abar" class="app-bar wa"><span id="atitle">WhatsApp • Alert</span><span>⚠️ Live</span></div>
+      <div class="app-body"><div id="amsg" class="bubble"></div><div id="aatt"></div></div>
+    </div>
+    <div id="opts"></div>
+    <div id="fb" class="hidden"></div>
+    <button type="button" id="nbtn" class="btn btn-blue hidden">Next Scenario →</button>
+  </div>
+
+  <div id="s3" class="box hidden">
+    <div class="cert">
+      <h3>🛡️ Cyber Resilience Certificate</h3>
+      <div class="cname" id="cname">Cyber Defender</div>
+      <div class="pill" id="cpill">Score: 3/3 • Human Firewall Certified</div>
+      <p style="font-size:12px;color:#cbd5e1;">Successfully completed the Cyber Threat Simulation under <strong>The Human Firewall Initiative</strong>.</p>
+      <div class="rules">
+        <strong>Golden Safety Rules:</strong>
+        <ul>
+          <li>Never install <strong>.apk</strong> files sent via WhatsApp or SMS.</li>
+          <li>There is no <strong>Digital Arrest</strong> under Indian law—verify notices on CBI's ABHAY portal.</li>
+          <li>Use a <strong>Family Safe Word</strong> to verify emergency calls against AI voice cloning.</li>
+        </ul>
+      </div>
+    </div>
+    <button type="button" id="copyBtn" class="btn btn-green">📋 Copy Share Message (WhatsApp / LinkedIn)</button>
+    <p id="cstat" style="font-size:12px;color:#4ade80;text-align:center;margin-top:6px;"></p>
+
+    <div class="card" style="margin-top:12px;">
+      <h2>💬 User Feedback &amp; Community Safety Tips</h2>
+      <p style="font-size:12px;">Share your experience or a newly spotted scam alert to help others stay safe:</p>
+      <select id="frat">
+        <option value="⭐⭐⭐⭐⭐">⭐⭐⭐⭐⭐ Very Realistic &amp; Helpful</option>
+        <option value="⭐⭐⭐⭐">⭐⭐⭐⭐ Great Awareness Tool</option>
+        <option value="⭐⭐⭐">⭐⭐⭐ Good</option>
+      </select>
+      <textarea id="ftxt" rows="2" placeholder="Write your feedback or safety tip..."></textarea>
+      <button type="button" id="tipBtn" class="btn btn-blue">Submit Feedback &amp; Tip</button>
+      <div id="clist" style="margin-top:8px;">
+        <div class="tip"><b>⭐⭐⭐⭐⭐ • Priya M. (Student)</b>"My father received a fake RTO challan APK yesterday—this simulator helped us spot it immediately!"</div>
+        <div class="tip"><b>⭐⭐⭐⭐⭐ • Rahul K. (Bank Staff)</b>"The digital arrest video call scenario feels so real. Every family group should try this."</div>
+      </div>
+    </div>
+    <button type="button" id="rstBtn" class="btn btn-dark">🔄 Restart Simulator</button>
+  </div>
+
+  <div class="foot">The Human Firewall Initiative • Digital Resilience &amp; Inclusive Cyber Safety<br/>Workshops &amp; Collaborations: K. Neha Rani</div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var data = [
+    {
+      bar: "wa", title: "WhatsApp • PM-Kisan / RTO E-Challan",
+      msg: "🚨 <strong>URGENT NOTICE:</strong> Your vehicle has a pending ₹2,500 e-Challan. Verify before 8:00 PM today or your driving license will be suspended. Install the official app below to check status.",
+      att: '<div class="warn-box">📦 <strong>RTO_eChallan_Verify.apk</strong> (4.2 MB) • Tap to Install</div>',
+      opts: [
